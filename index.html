@@ -2150,8 +2150,7 @@ function vGame(){
     if(targetHit)h5+='<div class="ok center">🎯 Objectif de '+S.settings.target+' points atteint !</div>'+
       '<button class="btn big yellow" data-action="go-podium">🏆 Voir le podium</button>';
     h5+='<button class="btn big pink" data-action="next-manche">🔁 Manche suivante (mêmes joueurs)</button>'+
-      '<button class="btn ghost" data-action="go-podium">🏆 Terminer et voir le podium</button>'+
-      '<button class="btn ghost" data-action="copy-result">📋 Copier le résultat</button>';
+      '<button class="btn ghost" data-action="go-podium">🏆 Terminer et voir le podium</button>';
     if(S.undo)h5+='<button class="btn ghost" data-action="undo-vote">↩️ Annuler la dernière élimination</button>';
     h5+='<button class="btn ghost" data-action="go-home">Accueil</button></div>';
     return h5;
@@ -2537,23 +2536,6 @@ var actions={
         S.usedPairs=[];S.game=null;S.undo=null;
         save();render(true);toast("👥 Nouveau groupe : les prénoms seront redemandés");
       });
-  },
-  "copy-result":function(){
-    var g=S.game;
-    var lines=["🕵️ Undercover — manche "+g.manche,
-      (g.pair.mode==="images"?"Image civils : "+g.pair.civil+" "+g.pair.civilLabel+" · Image undercover : "+g.pair.under+" "+g.pair.underLabel:"Mot civils : "+g.pair.civil+" · Mot undercover : "+g.pair.under)];
-    S.players.filter(function(p){return p.name}).slice()
-      .sort(function(a,b){return b.score-a.score}).forEach(function(p,i){
-        lines.push((i+1)+". "+p.name+" — "+p.score+" pts ("+roleLabel(cardOf(p.id).role)+")");
-      });
-    var text=lines.join("\n");
-    function done(){toast("📋 Résultat copié")}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fallback()});
-    else fallback();
-    function fallback(){
-      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-      ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done();
-    }
   }
 };
 document.addEventListener("click",function(e){
